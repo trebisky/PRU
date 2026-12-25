@@ -5,3 +5,10 @@ the PRU (programmable realtime unit) in the am3358 chip.
 In particular I am working with the BBB (Beaglebone Black)
 and the PocketBeagle.
 
+It is December of 2026 and I am working from a freshly
+installed Debian 13 system, burning bridges with work I
+did about 10 years ago.
+
+At this time, these are experiments and stepping stones
+towards getting my Focus2 project working.
+
