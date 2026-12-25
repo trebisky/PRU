@@ -7,8 +7,13 @@ and the PocketBeagle.
 
 It is December of 2026 and I am working from a freshly
 installed Debian 13 system, burning bridges with work I
-did about 10 years ago.
+did about 10 years ago.  Back then I worked with "pasm",
+javascript (bonescript), and the wretched Angstrom linux.
+Almost everything has changed.
 
 At this time, these are experiments and stepping stones
 towards getting my Focus2 project working.
 
+-------------------
+
+1. lockwood - the G. K. Lockwood blink demo
