@@ -14,3 +14,6 @@ Almost everything has changed.
 At this time, these are experiments and stepping stones
 towards getting my Focus2 project working.
 
+-------------------
+
+1. lockwood - the G. K. Lockwood blink demo
