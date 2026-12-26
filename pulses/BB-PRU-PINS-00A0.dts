@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/pinctrl/am33xx.h>
+
+&{/chosen} {
+    overlays {
+        BB-PRU-PINS-00A0 = "Custom PRU Pinmux";
+    };
+};
+
+&am33xx_pinmux {
+    pru_custom_pins: pinmux_pru_custom_pins {
+        pinctrl-single,pins = <
+            /* Example 1: P8_11 (GPMC_AD13) as PRU0 Output (Mode 6) */
+            // AM33XX_PADCONF(AM335X_PIN_GPMC_AD13, PIN_OUTPUT, MUX_MODE6)
+
+            AM33XX_PADCONF(AM335X_PIN_MCASP0_ACLKX, PIN_OUTPUT, MUX_MODE5)
+
+            /* Example 2: P8_16 (GPMC_AD14) as PRU0 Input with pull-down (Mode 6) */
+            // AM33XX_PADCONF(AM335X_PIN_GPMC_AD14, PIN_INPUT_PULLDOWN, MUX_MODE6)
+        >;
+    };
+};
+
+&pruss {
+    pinctrl-names = "default";
+    pinctrl-0 = <&pru_custom_pins>;
+};

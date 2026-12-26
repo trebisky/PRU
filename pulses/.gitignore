@@ -1,0 +1,4 @@
+*.o
+pulses.pru
+pulses.dump
+tester
