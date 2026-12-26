@@ -18,3 +18,4 @@ towards getting my Focus2 project working.
 
 1. lockwood - the G. K. Lockwood blink demo
 2. assembly - assembly only - never worked
+3. split - break lockwood into a C and an ASM
