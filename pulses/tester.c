@@ -21,8 +21,7 @@ PRU shared ram 12K local at 0x1_0000   ARM sees it at 0x4a31_0000
 #define PRU_LEN         0x80000     // Length of PRU-ICSS memory (512 KB)
 
 #define PRU_SHAREDMEM   0x10000     // Offset to 12 KB Shared RAM
-// #define PRU0_DATAMEM     0x0000     // Offset to 8 KB Data RAM
-#define PRU0_DATAMEM     0x10000     // Offset to 8 KB Data RAM
+#define PRU0_DATAMEM     0x0000     // Offset to 8 KB Data RAM
 #define PRU1_DATAMEM     0x2000     // Offset to 8 KB Data RAM
 
 #define PRU0_IMEM     0x34000

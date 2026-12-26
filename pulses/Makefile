@@ -15,7 +15,7 @@ CFLAGS = --include_path=$(PRU_SWPKG)/include
 #LDFLAGS = $(PRU_SWPKG)/labs/lab_2/AM335x_PRU.cmd
 LDFLAGS = loader.cmd
 
-all: pulses.pru pulses.dump
+all: pulses.pru pulses.dump tester
 
 main.o: main.c
 	$(CC) $(CFLAGS) $^ --output_file $@
@@ -78,6 +78,6 @@ check:
 	cat /sys/class/remoteproc/remoteproc1/state
 
 clean:
-	rm -f *.o pulses.pru pulses.dump
+	rm -f *.o pulses.pru pulses.dump tester
 
 # THE END

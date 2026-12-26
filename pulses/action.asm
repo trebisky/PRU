@@ -28,11 +28,10 @@ blink:
 		ldi r7, DELAY
 
 		; post a status in DataRAM
-		ldi r11, 0x3456
-		ldi32 r11, 0xdeaddead
-		; sbco &r11, CONST_PRUDRAM, 28, 4       ; status
-		sbco &r11, CONST_PRUDRAM, 0, 4       ; status
-
+		; ldi r11, 0x3456
+		ldi32 r11, 0xdead0001
+		; sbco &r11, CONST_PRUDRAM, 28, 4
+		sbco &r11, CONST_PRUDRAM, 0, 4
 
 big_loop:
 		sbbo &r2, r3, 0, 4   ; set bit high
@@ -48,5 +47,8 @@ DEL1:
 DEL2:
 		sub r0, r0, 1
 		qbne DEL2, r0, 0
+
+		ldi32 r11, 0xdead0002
+		sbco &r11, CONST_PRUDRAM, 0, 4
 
 		JMP big_loop
