@@ -1,0 +1,9 @@
+*.o
+OLD
+OLD/*
+tester
+*.obj
+ez
+tiny.pru
+tiny.dump
+tester

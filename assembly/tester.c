@@ -17,8 +17,7 @@ PRU shared ram 12K local at 0x1_0000   ARM sees it at 0x4a31_0000
 #define PRU_LEN         0x80000     // Length of PRU-ICSS memory (512 KB)
 
 #define PRU_SHAREDMEM   0x10000     // Offset to 12 KB Shared RAM
-// #define PRU0_DATAMEM     0x0000     // Offset to 8 KB Data RAM
-#define PRU0_DATAMEM     0x10000     // Offset to 8 KB Data RAM
+#define PRU0_DATAMEM     0x0000     // Offset to 8 KB Data RAM
 #define PRU1_DATAMEM     0x2000     // Offset to 8 KB Data RAM
 
 #define PRU0_IMEM     0x34000
@@ -157,22 +156,22 @@ main ( int argc, char **argv )
     argc--;
     argv++;
     if ( argc > 0 ) {
-	if ( **argv == 'z' )
-	    zopt = 1;
+		if ( **argv == 'z' )
+			zopt = 1;
     }
 
     shmem = setup_shmem ();
     printf ( "Mapped to %08x\n", shmem );
 
     if ( zopt ) {
-	printf ( "Zap!\n" );
-	zap ( shmem );
-	cleanup ();
-	exit (0);
+		printf ( "Zap!\n" );
+		zap ( shmem );
+		cleanup ();
+		exit (0);
     }
 
-    ishow ( (char *) shmem, 0 );
-    ishow ( (char *) shmem, 1 );
+    // ishow ( (char *) shmem, 0 );
+    // ishow ( (char *) shmem, 1 );
 
     // post_defaults ( shmem );
 
