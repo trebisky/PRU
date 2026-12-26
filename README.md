@@ -20,3 +20,4 @@ towards getting my Focus2 project working.
 2. assembly - assembly only - never worked
 3. split - break lockwood into a C and an ASM
 4. pulses - continue with "split", generate pulses
+5. tiny - assembly only - minimal - worked!
