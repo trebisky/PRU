@@ -61,7 +61,7 @@ mode:
 
 # Must be done as root
 install: pulses.pru
-	cp pulses.pru /lib/firmware
+	sudo cp pulses.pru /lib/firmware
 
 start:
 	echo "pulses.pru" > /sys/class/remoteproc/remoteproc1/firmware
