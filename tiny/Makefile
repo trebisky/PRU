@@ -28,6 +28,15 @@ tiny.pru: tiny.obj
 tester: tester.c
 	cc -o tester tester.c
 
+# Must be done as root for mmap
+test:
+	sudo ./tester
+
+rtest:
+	echo "stop" > /sys/class/remoteproc/remoteproc1/state
+	echo "start" > /sys/class/remoteproc/remoteproc1/state
+	sudo ./tester
+
 # =====================================
 # Must be done as root
 install: tiny.pru
@@ -36,6 +45,10 @@ install: tiny.pru
 # The start will reload firmware
 start:
 	echo "tiny.pru" > /sys/class/remoteproc/remoteproc1/firmware
+	echo "start" > /sys/class/remoteproc/remoteproc1/state
+	cat /sys/class/remoteproc/remoteproc1/state
+
+restart:
 	echo "start" > /sys/class/remoteproc/remoteproc1/state
 	cat /sys/class/remoteproc/remoteproc1/state
 

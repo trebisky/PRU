@@ -24,9 +24,23 @@ _start:
     clr r0, r0, 4  ; clear SYSCFG[STANDBY_INIT] to enable
     sbco &r0, CONST_PRUCFG, 4, 4
 
+	; ldi only zeros the low 16 bits
+	; ldi32 r10, 0
+	; this is better, clears all 32 with single instruction
+	xor r10, r10, r10
+
+_loop:
     ldi32 r11, 0xbeef0000
     sbco &r11, CONST_PRUDRAM, 0, 4
 
-	jmp _start
+    sbco &r10, CONST_PRUDRAM, 4, 4
+	add  r10, r10, 1
+
+	jmp _loop
+
+; A note on the count being displayed above.
+; The loop has 5 instructions, so with our 200 Mhz clock,
+; in 1 second this counts to 40,000,000
+; which is 0x0262_5a00
 
 ; THE END
