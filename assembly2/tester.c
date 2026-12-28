@@ -57,8 +57,9 @@ cleanup ( void )
         error ( "munmap failed" );
 }
 
+#ifdef notdef
 void
-post_defaults ( u32 *shmem )
+post_defaults_OLD ( u32 *shmem )
 {
 	int limit = 3000;
 	int hi_delay = 2500;
@@ -83,21 +84,32 @@ post_defaults ( u32 *shmem )
 }
 
 void
+post_defaults ( u32 *shmem )
+{
+	int hi_delay = 2500;
+	// int lo_delay = 250000;
+	int lo_delay = 5000;
+
+	shmem[0] = 0;		// Command, idle
+	shmem[1] = 0;		// param, ignored
+
+	shmem[2] = hi_delay;
+	shmem[3] = lo_delay;
+
+	shmem[4] = 0;
+	shmem[5] = 0;
+}
+#endif
+
+void
 show_shmem ( u32 *shmem )
 {
 	int i;
 
 	for ( i=0; i<8; i++ ) {
+	// for ( i=0; i<6; i++ ) {
 	    printf ( "shmem[%d] = %08x\n", i, shmem[i] );
 	}
-}
-
-void
-dead ( u32 *shmem )
-{
-	shmem[7] = 0xDEADBEEF;
-    // printf("Value at shmem[7]: 0x%08X\n", shmem[7]);
-
 }
 
 void
@@ -108,6 +120,27 @@ zap ( u32 *shmem )
 	for ( i=0; i<16; i++ ) {
 	    shmem[i] = 0;
 	}
+}
+
+/* There IS a race here!
+ * If we set the "command" first in shmem[0],
+ * the PRU will read other values in shmem
+ * before we actually set them.
+ */
+void
+post ( u32 *shmem, int cmd, int val )
+{
+	int hi_delay = 2500;
+	// int lo_delay = 250000;
+	int lo_delay = 5000;
+
+	// shmem[0] = cmd;
+	shmem[1] = val;
+
+	shmem[2] = hi_delay;
+	shmem[3] = lo_delay;
+
+	shmem[0] = cmd;
 }
 
 /* This yields all zeros, even when PRU0 is running and I
@@ -146,18 +179,28 @@ ishow ( char *map, int pru )
 }
 
 static int zopt = 0;
+static int run_opt = 0;
+static int halt_opt = 0;
+static int count_opt = 0;
 
 int
 main ( int argc, char **argv )
 {
     // volatile u32 *shmem;
     u32 *shmem;
+	int count;
 
     argc--;
     argv++;
     if ( argc > 0 ) {
 		if ( **argv == 'z' )
 			zopt = 1;
+		if ( **argv == 'r' )
+			run_opt = 1;
+		if ( **argv == 'h' )
+			halt_opt = 1;
+		if ( **argv >= '0' && **argv <= '9' )
+			count_opt = 1;
     }
 
     shmem = setup_shmem ();
@@ -170,13 +213,34 @@ main ( int argc, char **argv )
 		exit (0);
     }
 
+    if ( run_opt ) {
+		printf ( "Run!\n" );
+		// post_defaults ( shmem );
+		post ( shmem, 2, 0 );
+		cleanup ();
+		exit (0);
+    }
+
+    if ( halt_opt ) {
+		printf ( "halt!\n" );
+		post ( shmem, 0, 0 );
+		cleanup ();
+		exit (0);
+    }
+
+    if ( count_opt ) {
+		count = 1000;
+		printf ( "Count: %d\n", count );
+		// post_defaults ( shmem );
+		post ( shmem, 1, count );
+		cleanup ();
+		exit (0);
+    }
+
     // ishow ( (char *) shmem, 0 );
     // ishow ( (char *) shmem, 1 );
 
-    // post_defaults ( shmem );
-
     show_shmem ( shmem );
-    // dead ( shmem );
 
     cleanup ();
     return 0;

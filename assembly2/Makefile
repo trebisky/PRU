@@ -32,6 +32,18 @@ tester: tester.c
 test:
 	sudo ./tester
 
+run:
+	sudo ./tester r
+	sudo ./tester
+
+halt:
+	sudo ./tester h
+	sudo ./tester
+
+count:
+	sudo ./tester 0
+	#sudo ./tester
+
 rtest:
 	echo "stop" > /sys/class/remoteproc/remoteproc1/state
 	echo "start" > /sys/class/remoteproc/remoteproc1/state
@@ -49,6 +61,7 @@ start:
 	cat /sys/class/remoteproc/remoteproc1/state
 
 restart:
+	echo "stop" > /sys/class/remoteproc/remoteproc1/state
 	echo "start" > /sys/class/remoteproc/remoteproc1/state
 	cat /sys/class/remoteproc/remoteproc1/state
 
